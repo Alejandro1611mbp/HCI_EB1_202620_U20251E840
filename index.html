@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conecta Salud | Plataforma Integral de Bienestar e Interacción HCI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Selector de Vista HCI (Permite navegar entre las 3 pantallas del caso y el reporte de hallazgos) -->
+  <nav class="hci-switcher" aria-label="Navegación de prototipos HCI">
+    <div class="switcher-brand">
+      <span class="badge-hci">PROTOTIPO HCI</span>
+      <span>Caso: Conecta Salud (Paleta 60-30-10)</span>
+    </div>
+    <div class="switcher-tabs" role="tablist">
+      <button class="tab-btn active" data-target="screen-1" role="tab" aria-selected="true">
+        Pantalla 1: Segmento 1 (Adultos c/ Trabajo Fijo)
+      </button>
+      <button class="tab-btn" data-target="screen-2" role="tab" aria-selected="false">
+        Pantalla 2: Segmento 2 (Inclusivo / Adulto Mayor)
+      </button>
+      <button class="tab-btn" data-target="screen-3" role="tab" aria-selected="false">
+        Pantalla 3: Segmento 3 (Profesional de la Salud)
+      </button>
+      <button class="tab-btn" data-target="screen-findings" role="tab" aria-selected="false">
+        Análisis HCI (12 Hallazgos)
+      </button>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       PANTALLA 1: SEGMENTO 1 (Adultos con trabajo fijo)
+       Sintaxis exacta del Wireframe Pantalla 1 (Página 8)
+       ===================================================================== -->
+  <section id="screen-1" class="viewport-screen active">
+    <!-- Barra Superior Wireframe: CS Conecta Salud | Búsqueda | Turnos - Consultas | Avatar -->
+    <header class="top-bar-s1">
+      <div class="logo-box">
+        <div class="logo-icon">CS</div>
+        <div class="logo-text">
+          <strong>Conecta Salud</strong>
+          <span>Bienestar Ciudadano</span>
+        </div>
+      </div>
+
+      <div class="search-bar-s1">
+        <input type="search" id="search-s1" placeholder="Búsqueda rápida de servicios, sedes o especialistas..." aria-label="Búsqueda" />
+        <button type="button" id="btn-search-s1" title="Buscar">🔍</button>
+      </div>
+
+      <div class="top-actions-s1">
+        <button type="button" class="btn-outline-light" id="btn-jump-consultas">Turnos - Consultas</button>
+        <div class="user-avatar" title="Perfil de Usuario">👤</div>
+      </div>
+    </header>
+
+    <!-- Contenedor Principal Wireframe S1: Columna Izquierda (Menú + Saludo + 4 Módulos + Mis Consultas) + Columna Derecha (Novedades + Sedes + Bot IA) -->
+    <main class="layout-s1">
+      <!-- Columna Principal Izquierda -->
+      <div class="main-col-s1">
+        <div class="sub-header-s1">
+          <button type="button" class="hamburger-btn" id="toggle-menu-s1" aria-label="Menú">☰</button>
+          <div class="welcome-block">
+            <h1>Bienvenido usuario</h1>
+            <p class="subtitle-question">¿Qué podemos ofrecerte hoy?</p>
+          </div>
+          <!-- Control de Tamaño de Fuente (A+ a+) del wireframe -->
+          <div class="font-controls" aria-label="Control de tamaño de texto">
+            <button type="button" id="font-increase-s1" title="Aumentar tamaño de letra">A+</button>
+            <button type="button" id="font-reset-s1" title="Restablecer tamaño de letra">a+</button>
+          </div>
+        </div>
+
+        <!-- Menú desplegable rápido (Privacidad transparente y acceso directo) -->
+        <div id="quick-drawer-s1" class="quick-drawer hidden">
+          <span>🔒 <strong>Privacidad garantizada:</strong> Solo pedimos datos esenciales para tu cita.</span>
+          <button type="button" class="btn-sm-primary" onclick="openCompareModal()">Comparar Costos y Sedes</button>
+        </div>
+
+        <!-- 4 Módulos del Wireframe S1 (Texto izquierda + Imagen derecha) -->
+        <div class="modules-list-s1" id="modules-container-s1">
+          <article class="module-row" data-category="Servicios médicos">
+            <div class="module-info">
+              <h3>Servicios médicos</h3>
+              <p>Atención general y chequeos rápidos compatibles con tu horario laboral.</p>
+              <div class="module-actions">
+                <button type="button" class="btn-action-blue" onclick="openBookingModal('Servicios médicos')">Agendar en 2 pasos</button>
+                <button type="button" class="btn-action-mint" onclick="openCompareModal('Servicios médicos')">Ver tarifas y sedes</button>
+              </div>
+            </div>
+            <div class="module-img-box" aria-hidden="true">
+              <span>🩺</span>
+              <small>Imagen</small>
+            </div>
+          </article>
+
+          <article class="module-row" data-category="Consultas especializadas">
+            <div class="module-info">
+              <h3>Consultas especializadas</h3>
+              <p>Cardiología, dermatología, oftalmología y más con disponibilidad verificada.</p>
+              <div class="module-actions">
+                <button type="button" class="btn-action-blue" onclick="openBookingModal('Consultas especializadas')">Agendar especialista</button>
+                <button type="button" class="btn-action-mint" onclick="openCompareModal('Consultas especializadas')">Comparar opciones</button>
+              </div>
+            </div>
+            <div class="module-img-box" aria-hidden="true">
+              <span>🏥</span>
+              <small>Imagen</small>
+            </div>
+          </article>
+
+          <article class="module-row" data-category="Actividades preventivas">
+            <div class="module-info">
+              <h3>Actividades preventivas</h3>
+              <p>Chequeos anuales, despistajes y vacunación sin filas ni trámites innecesarios.</p>
+              <div class="module-actions">
+                <button type="button" class="btn-action-blue" onclick="openBookingModal('Actividades preventivas')">Reservar chequeo</button>
+              </div>
+            </div>
+            <div class="module-img-box" aria-hidden="true">
+              <span>🛡️</span>
+              <small>Imagen</small>
+            </div>
+          </article>
+
+          <article class="module-row" data-category="Programas de bienestar">
+            <div class="module-info">
+              <h3>Programas de bienestar</h3>
+              <p>Nutrición, manejo de estrés laboral y pausas activas presenciales o virtuales.</p>
+              <div class="module-actions">
+                <button type="button" class="btn-action-blue" onclick="openBookingModal('Programas de bienestar')">Inscribirme</button>
+              </div>
+            </div>
+            <div class="module-img-box" aria-hidden="true">
+              <span>🌿</span>
+              <small>Imagen</small>
+            </div>
+          </article>
+        </div>
+
+        <!-- Sección Inferior Wireframe S1: Mis consultas (Con estado verificado y modificación directa) -->
+        <section class="mis-consultas-s1" id="section-mis-consultas">
+          <div class="section-header-inline">
+            <h2>Mis consultas</h2>
+            <span class="pill-verified">✓ Confirmación verificada (Cero duplicados)</span>
+          </div>
+          <div id="consultas-list-s1" class="consultas-cards">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+        </section>
+      </div>
+
+      <!-- Columna Derecha Wireframe S1: Novedades | Sedes | Bot de IA -->
+      <aside class="sidebar-right-s1">
+        <!-- Bloque 1: Novedades -->
+        <div class="side-card">
+          <h3>Novedades</h3>
+          <div class="news-preview">
+            <div class="news-wave" aria-hidden="true">≈≈≈</div>
+            <p><strong>Horario extendido:</strong> Atención de 7:00 a.m. a 9:00 p.m. para trabajadores.</p>
+          </div>
+        </div>
+
+        <!-- Bloque 2: Sedes -->
+        <div class="side-card">
+          <h3>Sedes</h3>
+          <p class="side-hint">Disponibilidad verificada en tiempo real:</p>
+          <div class="sedes-grid-wireframe">
+            <button type="button" class="sede-tile active" data-sede="Sede Central (San Isidro)">
+              <strong>Sede Central</strong>
+              <span class="status-ok">● Disponible</span>
+            </button>
+            <button type="button" class="sede-tile" data-sede="Sede Norte (Independencia)">
+              <strong>Sede Norte</strong>
+              <span class="status-ok">● Disponible</span>
+            </button>
+          </div>
+          <p id="sede-detail-msg" class="sede-status-text">Sede Central: Todos los especialistas activos hoy.</p>
+        </div>
+
+        <!-- Bloque 3: Bot IA (Pregunta 3: Bot que organiza cambios y explica pasos con control del usuario) -->
+        <div class="side-card bot-card-s1">
+          <p class="bot-pitch">
+            <strong>Usa nuestro Bot</strong> para tener una ayuda más dinámica
+          </p>
+          <div class="bot-chat-window" id="bot-log-s1">
+            <div class="bot-msg">
+              🤖 Hola. Organizo cada cambio hecho en la página y te indico el orden exacto de pasos respecto a tus consultas anteriores.
+            </div>
+          </div>
+          <div class="bot-quick-prompts">
+            <button type="button" onclick="askBotS1('orden')">¿Qué pasos debo seguir?</button>
+            <button type="button" onclick="askBotS1('cambio')">¿Cuál fue mi último cambio?</button>
+          </div>
+          <form class="bot-input-row" onsubmit="handleBotSubmitS1(event)">
+            <input type="text" id="bot-input-s1" placeholder="Pregúntale al bot..." aria-label="Mensaje para el bot" />
+            <button type="submit">Enviar</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- =====================================================================
+       PANTALLA 2: SEGMENTO 2 (Personas de 3ra edad, mediana edad o discapacidad)
+       Diseño Inclusivo (Pregunta 2 & 3: Iconos grandes, alto contraste, voz, Chat IA guía)
+       ===================================================================== -->
+  <section id="screen-2" class="viewport-screen">
+    <header class="top-bar-s2">
+      <div class="logo-box">
+        <div class="logo-icon">CS</div>
+        <div class="logo-text">
+          <strong>Conecta Salud Fácil</strong>
+          <span>Modo Accesible y Guiado</span>
+        </div>
+      </div>
+      <div class="a11y-toolbar-s2">
+        <button type="button" class="btn-a11y-large" onclick="speakText('Bienvenido a Conecta Salud Fácil. Presiona el botón azul para sacar una cita, o el botón verde para revisar tus citas pendientes.')">
+          🔊 Escuchar pantalla
+        </button>
+        <button type="button" class="btn-a11y-large" id="toggle-contrast-s2">
+          🌓 Alto Contraste
+        </button>
+      </div>
+    </header>
+
+    <main class="layout-s2">
+      <div class="hero-s2">
+        <h1>¿En qué podemos ayudarte hoy?</h1>
+        <p>Botones grandes, lenguaje claro sin términos médicos complejos y guía paso a paso.</p>
+      </div>
+
+      <div class="big-cards-s2">
+        <button type="button" class="big-action-card blue-card" onclick="openBookingModal('Consulta Médica General (Modo Guiado)')">
+          <span class="big-icon">📅</span>
+          <strong>1. Sacar una Cita Nueva</strong>
+          <span>Solo 2 pasos sencillos con confirmación clara</span>
+        </button>
+
+        <button type="button" class="big-action-card mint-card" onclick="speakText('Tienes una cita programada en Sede Central. Puedes cambiarla con un clic si surgió un imprevisto.')">
+          <span class="big-icon">📋</span>
+          <strong>2. Ver o Cambiar mis Citas</strong>
+          <span>Revisa fecha, hora y lugar en letra grande</span>
+        </button>
+
+        <button type="button" class="big-action-card neutral-card" onclick="startVoiceDictation()">
+          <span class="big-icon">🎙️</span>
+          <strong>3. Dictar por Voz</strong>
+          <span>Di lo que necesitas sin tener que escribir</span>
+        </button>
+      </div>
+
+      <!-- Chat de IA Instructivo (Pregunta 3 - Segmento 2) -->
+      <section class="ia-guide-s2">
+        <div class="ia-guide-header">
+          <h2>💬 Asistente Guía paso a paso (Control total del usuario)</h2>
+          <span class="badge-simple">Lenguaje sencillo</span>
+        </div>
+        <div id="chat-log-s2" class="chat-log-s2">
+          <div class="chat-bubble-ai">
+            Hola, soy tu guía. Si no sabes dónde hacer clic, escribe tu duda abajo y te daré los pasos numerados uno por uno.
+          </div>
+        </div>
+        <form class="chat-form-s2" onsubmit="handleChatS2(event)">
+          <input type="text" id="chat-input-s2" placeholder="Ejemplo: ¿Cómo cambio la hora de mi cita?" aria-label="Escribe tu duda" />
+          <button type="submit" class="btn-action-blue">Pedir pasos</button>
+        </form>
+      </section>
+    </main>
+  </section>
+
+  <!-- =====================================================================
+       PANTALLA 3: SEGMENTO 3 (Profesionales de la salud)
+       Sintaxis exacta del Wireframe Pantalla 3 (Página 10)
+       ===================================================================== -->
+  <section id="screen-3" class="viewport-screen">
+    <!-- Barra Superior Wireframe P3: CS Conecta Salud | Búsqueda | Aa contraste | Avatar -->
+    <header class="top-bar-s3">
+      <div class="logo-box">
+        <div class="logo-icon">CS</div>
+        <div class="logo-text">
+          <strong>Conecta Salud</strong>
+          <span>Portal Clínico</span>
+        </div>
+      </div>
+
+      <div class="search-bar-s3">
+        <input type="search" id="search-s3" placeholder="Búsqueda de paciente, historia o cita..." aria-label="Búsqueda clínica" />
+        <span>🔍</span>
+      </div>
+
+      <div class="contrast-header-s3">
+        <button type="button" id="toggle-contrast-s3" class="btn-contrast-pill">Aa Contraste</button>
+        <div class="user-avatar" title="Dr. Usuario">👨‍⚕️</div>
+      </div>
+    </header>
+
+    <!-- Layout 3 Columnas exacto del Wireframe Pantalla 3 (Página 10) -->
+    <main class="layout-s3">
+      <!-- Columna 1 (Izquierda): Menú Lateral Wireframe -->
+      <aside class="left-nav-s3">
+        <div class="menu-title-s3">☰ Menú</div>
+        <ul class="nav-list-s3">
+          <li><button type="button" class="nav-item-s3 active" data-doc-tab="perfil">Mi perfil</button></li>
+          <li><button type="button" class="nav-item-s3" data-doc-tab="consultas">Mis consultas</button></li>
+          <li><button type="button" class="nav-item-s3" data-doc-tab="actualizar">Actualizar</button></li>
+        </ul>
+        <div class="nav-bottom-s3">
+          <button type="button" class="nav-item-s3" data-doc-tab="ajustes">Ajustes</button>
+          <button type="button" class="nav-item-s3" data-doc-tab="tyc">T&amp;C</button>
+        </div>
+      </aside>
+
+      <!-- Columna 2 (Centro): Bienvenido Dr. Usuario + Pestaña Interfaz + 4 Operaciones -->
+      <section class="center-panel-s3">
+        <div class="doc-welcome-bar">
+          <h1>Bienvenido Dr. Usuario</h1>
+          <span class="ia-sync-badge">⚡ IA: Reportes y sedes sincronizados en vivo</span>
+        </div>
+
+        <div class="interface-tabs-s3">
+          <span class="active-tab-tag">Interfaz</span>
+        </div>
+
+        <ul class="doc-operations-list">
+          <li>
+            <button type="button" class="doc-op-btn" onclick="openDocAction('nueva-consulta')">
+              <span class="op-bullet">–</span>
+              <div>
+                <strong>Agregar nueva consulta</strong>
+                <small>Registrar diagnóstico, receta y evolución del paciente</small>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="doc-op-btn" onclick="openDocAction('registrar-cita')">
+              <span class="op-bullet">–</span>
+              <div>
+                <strong>Registrar cita</strong>
+                <small>Asignar bloque horario presencial en sede o teleconsulta</small>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="doc-op-btn" onclick="openDocAction('editar-paciente')">
+              <span class="op-bullet">–</span>
+              <div>
+                <strong>Editar datos del paciente</strong>
+                <small>Actualizar alergias, antecedentes y contacto de emergencia</small>
+              </div>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="doc-op-btn" onclick="openDocAction('notificaciones')">
+              <span class="op-bullet">–</span>
+              <div>
+                <strong>Sistema de notificaciones</strong>
+                <small>Alertas automáticas de reprogramación y disponibilidad de sede</small>
+              </div>
+            </button>
+          </li>
+        </ul>
+
+        <!-- Área de trabajo interactiva del médico -->
+        <div id="doc-workspace-box" class="doc-workspace-box">
+          <h3>Panel Operativo Activo</h3>
+          <p>Selecciona una de las 4 acciones superiores o haz clic en un paciente de <strong>Citas Pendientes</strong> para gestionar su atención.</p>
+        </div>
+      </section>
+
+      <!-- Columna 3 (Derecha): Accesibilidad + Citas Pendientes + Consultas -->
+      <aside class="right-panel-s3">
+        <!-- Bloque Accesibilidad exacto del Wireframe -->
+        <div class="a11y-box-s3">
+          <h4>Accesibilidad</h4>
+          <label class="a11y-switch">
+            <span>- Leer en voz alta</span>
+            <input type="checkbox" id="chk-tts-s3" onchange="toggleDocTTS(this.checked)" />
+          </label>
+          <label class="a11y-switch">
+            <span>- Modo daltónico</span>
+            <input type="checkbox" id="chk-colorblind-s3" onchange="toggleColorblindMode(this.checked)" />
+          </label>
+        </div>
+
+        <!-- Bloque Citas Pendientes exacto del Wireframe -->
+        <div class="pending-box-s3">
+          <h4>Citas Pendientes</h4>
+          <ul class="pending-list-s3" id="pending-list-s3">
+            <li>
+              <button type="button" class="pending-patient-btn active" onclick="selectPatientS3('User 1', 'Sede Central - Consultorio 204', '09:30 AM', 'Control preventivo anual')">
+                - User 1 - <strong>Sede</strong>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="pending-patient-btn" onclick="selectPatientS3('User 2', 'Virtual (Sala Telemedicina 3)', '10:15 AM', 'Seguimiento dermatológico')">
+                - User 2 - <strong>Virtual</strong>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Bloque Consultas (Detalle de atención) exacto del Wireframe -->
+        <div class="consultas-detail-box-s3" id="consultas-detail-s3">
+          <h4>Consultas</h4>
+          <div class="patient-card-s3">
+            <p><strong>Paciente:</strong> User 1</p>
+            <p><strong>Modalidad:</strong> Sede Central (Consultorio 204)</p>
+            <p><strong>Hora:</strong> 09:30 AM</p>
+            <p><strong>Motivo:</strong> Control preventivo anual</p>
+            <div class="patient-actions-s3">
+              <button type="button" class="btn-sm-primary" onclick="markAttendedS3()">Marcar atendido</button>
+              <button type="button" class="btn-sm-mint" onclick="notifyDelayS3()">Notificar cambio</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- =====================================================================
+       PESTANA 4: ANÁLISIS HCI DE LOS 12 HALLAZGOS DE LA INVESTIGACIÓN
+       ===================================================================== -->
+  <section id="screen-findings" class="viewport-screen">
+    <div class="findings-container">
+      <header class="findings-header">
+        <h1>Análisis Especializado HCI — Caso: Conecta Salud</h1>
+        <p>Trazabilidad completa entre los 12 hallazgos de investigación de campo, la regla cromática 60-30-10 y las decisiones de diseño implementadas.</p>
+        <div class="palette-legend">
+          <span class="swatch blue-60">60% Dominante: Azul (#1B5E91) — Jerarquía y foco</span>
+          <span class="swatch mint-30">30% Secundario: Verde Salud (#DFF3EA / #2E8B6E) — Bienestar y confirmación</span>
+          <span class="swatch gray-10">10% Acento: Gris Neutro (#64748B) — Iconografía y contraste</span>
+        </div>
+      </header>
+
+      <div class="findings-grid" id="findings-grid">
+        <!-- Generado dinámicamente por app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       MODAL DE RESERVA / MODIFICACIÓN EN 2 PASOS (Resuelve fatiga y cambios)
+       ===================================================================== -->
+  <div id="booking-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Agendar Servicio</h3>
+        <button type="button" class="close-modal" onclick="closeBookingModal()" aria-label="Cerrar">✕</button>
+      </div>
+      <form id="booking-form" onsubmit="submitBooking(event)">
+        <input type="hidden" id="edit-booking-id" value="" />
+        <label>
+          Servicio seleccionado
+          <input type="text" id="booking-service" readonly />
+        </label>
+        <label>
+          Sede o Modalidad (Disponibilidad verificada en vivo)
+          <select id="booking-sede" required>
+            <option value="Sede Central (San Isidro) - Disponible">Sede Central (San Isidro) - Disponible</option>
+            <option value="Sede Norte (Independencia) - Disponible">Sede Norte (Independencia) - Disponible</option>
+            <option value="Consulta Virtual - Disponible">Consulta Virtual - Disponible</option>
+          </select>
+        </label>
+        <div class="form-row-2">
+          <label>
+            Fecha
+            <input type="date" id="booking-date" required />
+          </label>
+          <label>
+            Horario
+            <select id="booking-time" required>
+              <option value="08:00 AM">08:00 AM (Antes del trabajo)</option>
+              <option value="01:15 PM">01:15 PM (Hora de almuerzo)</option>
+              <option value="06:30 PM">06:30 PM (Salida laboral)</option>
+            </select>
+          </label>
+        </div>
+        <label>
+          ¿Para quién es la cita? (Gestión familiar sin confusiones)
+          <select id="booking-person">
+            <option value="Para mí (Titular)">Para mí (Titular)</option>
+            <option value="Familiar a cargo">Familiar a cargo</option>
+          </select>
+        </label>
+        <p class="privacy-note">🔒 Solo solicitamos los datos mínimos indispensables para reservar tu turno.</p>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary" onclick="closeBookingModal()">Cancelar</button>
+          <button type="submit" class="btn-action-blue">Confirmar Reserva</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL COMPARADOR (Costo, Ubicación, Disponibilidad y Valoraciones) -->
+  <div id="compare-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-wide">
+      <div class="modal-header">
+        <h3 id="compare-title">Comparador Transparente de Opciones</h3>
+        <button type="button" class="close-modal" onclick="closeCompareModal()">✕</button>
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Sede / Modalidad</th>
+            <th>Costo</th>
+            <th>Disponibilidad Hoy</th>
+            <th>Experiencia Usuarios</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sede Central (San Isidro)</strong></td>
+            <td>S/ 65.00</td>
+            <td><span class="status-ok">● 4 turnos libres</span></td>
+            <td>⭐ 4.9 (320 reseñas)</td>
+            <td><button type="button" class="btn-sm-primary" onclick="selectFromCompare('Sede Central (San Isidro) - Disponible')">Elegir</button></td>
+          </tr>
+          <tr>
+            <td><strong>Sede Norte (Independencia)</strong></td>
+            <td>S/ 55.00</td>
+            <td><span class="status-ok">● 6 turnos libres</span></td>
+            <td>⭐ 4.7 (215 reseñas)</td>
+            <td><button type="button" class="btn-sm-primary" onclick="selectFromCompare('Sede Norte (Independencia) - Disponible')">Elegir</button></td>
+          </tr>
+          <tr>
+            <td><strong>Teleconsulta Virtual</strong></td>
+            <td>S/ 45.00</td>
+            <td><span class="status-ok">● Inmediata</span></td>
+            <td>⭐ 4.8 (410 reseñas)</td>
+            <td><button type="button" class="btn-sm-primary" onclick="selectFromCompare('Consulta Virtual - Disponible')">Elegir</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
