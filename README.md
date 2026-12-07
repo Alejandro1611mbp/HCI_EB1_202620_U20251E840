@@ -1,12 +1,18 @@
-# Conecta Salud — Prototipo Funcional HCI
+# Conecta Salud — Prototipo Interactivo HCI
 
-Aplicación web desarrollada bajo principios de **Interacción Humano-Computador (HCI)** para el caso de estudio **Conecta Salud**, resolviendo los 12 hallazgos de investigación mediante segmentación de usuarios, arquitectura cromática **60-30-10** y mecanismos de **Human-AI Interaction** con control humano.
+Plataforma web interactiva diseñada bajo un enfoque de **Interacción Humano-Computador (HCI)** para el caso **Conecta Salud**, enfocada en mejorar el acceso a servicios médicos, consultas especializadas, actividades preventivas y programas de bienestar.
 
 ## Estructura del Proyecto
-- `index.html`: Interfaz fiel a los wireframes de **Segmento 1** (adulto con trabajo fijo), **Segmento 2** (adulto mayor / accesibilidad) y **Segmento 3** (profesional de la salud — *Dr. Usuario*).
-- `styles.css`: Paleta **60% Azul** (dominante), **30% Verde claro** (salud) y **10% Gris** (acentos e iconos), con soporte para escalado tipográfico (`A+ / a+`), alto contraste (`Aa Contraste`) y modo daltónico.
-- `app.js`: Simulador interactivo con confirmación inequívoca de operaciones, gestión multi-perfil, **Bot IA Organizador de Cambios**, **Chat IA Instructor** y actualización clínica en tiempo real.
 
-## Despliegue en GitHub Pages
-1. Sube los archivos `index.html`, `styles.css`, `app.js` y `README.md` a la rama `main`.
-2. Ve a **Settings > Pages > Source** y selecciona `main / (root)`.
+* **`index.html`**: Interfaz multipantalla estructurada según la sintaxis de los wireframes de diseño:
+  * **Pantalla 1 (Segmento 1 — Adultos con trabajo fijo)**: Barra superior con búsqueda y acceso a *Turnos - Consultas*, controles de tamaño de texto (`A+` / `a+`), saludo inicial, cuatro módulos principales (*Servicios médicos*, *Consultas especializadas*, *Actividades preventivas* y *Programas de bienestar*), sección *Mis consultas*, panel lateral con *Novedades*, *Sedes* y *Bot de IA* para consulta de pasos y registro de cambios.
+  * **Pantalla 2 (Segmento 2 — Diseño Inclusivo)**: Vista accesible con botones de gran tamaño, lectura en voz alta, alto contraste, dictado por voz y asistente guía paso a paso en lenguaje sencillo.
+  * **Pantalla 3 (Segmento 3 — Profesionales de la Salud)**: Portal clínico de tres columnas con menú lateral (*Mi perfil*, *Mis consultas*, *Actualizar*, *Ajustes*, *T&C*), panel central (*Bienvenido Dr. Usuario*, pestaña *Interfaz* y acciones operativas) y panel derecho (*Accesibilidad* con *Leer en voz alta* y *Modo daltónico*, *Citas Pendientes* y *Consultas*).
+  * **Análisis HCI (12 Hallazgos)**: Matriz de trazabilidad entre los 12 problemas detectados en la investigación de campo y las soluciones de diseño implementadas.
+* **`styles.css`**: Sistema de diseño basado en la **regla cromática 60-30-10** (60% azul dominante para jerarquía y foco, 30% verde claro saludable para bienestar y confirmación, 10% gris neutro de acento), con soporte responsivo y modos de accesibilidad (`high-contrast` y `colorblind-mode`).
+* **`app.js`**: Lógica interactiva para reserva y reprogramación en dos pasos, comparador de sedes y tarifas, gestión de consultas sin duplicados, trazabilidad de cambios con el bot y síntesis de voz mediante Web Speech API.
+
+## Uso y Despliegue
+
+1. Coloca `index.html`, `styles.css` y `app.js` en el mismo directorio del repositorio.
+2. Abre `index.html` en cualquier navegador moderno o publica la rama/carpeta con **GitHub Pages**.
